@@ -304,9 +304,8 @@ async function submit() {
     const item = D.items.find(i => i.h === h);
     if (!item) {
       /* codes that belong to another device (chef phone / laptop terminal): friendly redirect, not "wrong" */
-      if (['086d4a5fb68e64603bc0b0cce22904bb9132672ad98364515078dd80c0192aeb', '021e413436570e37fce12eee852b865cf7e068839f20f78a65251e47db01f370'].includes(h)) {
-        sClick(); status.textContent = '📱💻 הקוד הזה לא שייך למסוף הקודים. נסה אותו במכשיר אחר.'; cur = ''; render(); return;
-      }
+      const other = { '086d4a5fb68e64603bc0b0cce22904bb9132672ad98364515078dd80c0192aeb': '📱 הקוד הזה לא שייך למסוף הקודים. נסה אותו בטלפון של השף.', '021e413436570e37fce12eee852b865cf7e068839f20f78a65251e47db01f370': '💻 הקוד הזה לא שייך למסוף הקודים. נסה אותו במסוף 132 (הלפטופ בסלון).' };
+      if (other[h]) { sClick(); status.textContent = other[h]; cur = ''; render(); return; }
       wrong(); return;
     }
     const key = await deriveKey('c:' + code);
