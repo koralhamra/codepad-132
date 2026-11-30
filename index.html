@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020a04">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex,nofollow">
+<title>תיק 132 · מסוף קודים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --g:#33ff66; --g2:#1fa844; --gdim:#127a30; --bg:#020a04; --amber:#ffb830; --red:#ff4a3d; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; min-height:100%; background:#000; overflow-x:hidden; }
+  body {
+    color:var(--g); font-family:"Rubik","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    font-size:clamp(16px,2.2vmin,22px); line-height:1.4;
+    text-shadow:0 0 6px rgba(51,255,102,.45), 0 0 16px rgba(51,255,102,.2);
+    background:radial-gradient(ellipse at center,#04170a 0%,#020a04 70%,#000 100%) fixed;
+    touch-action:manipulation; -webkit-user-select:none; user-select:none;
+  }
+  body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:200;
+    background:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.18) 3px, rgba(0,0,0,0) 4px);
+    box-shadow:inset 0 0 14vmin rgba(0,0,0,.8); }
+  button, input { font:inherit; color:var(--g); text-shadow:inherit; }
+  button { background:rgba(0,20,6,.6); border:2px solid var(--g); cursor:pointer; border-radius:12px; }
+  button:active { background:var(--g); color:#001a07; text-shadow:none; }
+  button:focus-visible, input:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+  .dim { color:var(--gdim); text-shadow:none; }
+
+  #app { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; align-items:center; gap:1.2vh;
+    padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); }
+  header { width:100%; max-width:1000px; display:flex; align-items:center; gap:12px; border-bottom:1px dashed var(--gdim); padding-bottom:8px; }
+  #logo { flex:none; width:2.6em; height:2.6em; border:2px solid var(--g); border-radius:50%; display:grid; place-items:center; font-weight:700; background:rgba(0,0,0,.4); font-size:.9em; cursor:default; }
+  h1 { margin:0; font-size:1.15em; font-weight:700; letter-spacing:.04em; flex:1; cursor:default; }
+  #fsbtn { flex:none; padding:.45em .9em; font-size:.8em; }
+  #fsbtn[hidden] { display:none; }
+
+  #hint { margin:0; width:100%; max-width:1000px; font-size:.85em; color:#9be8b0; text-shadow:none; text-align:center; }
+  #layout { width:100%; max-width:1000px; flex:1; display:flex; flex-direction:column; align-items:center; gap:1.4vh; }
+  #padcol { width:100%; max-width:480px; display:flex; flex-direction:column; gap:1.2vh; }
+  #display { direction:ltr; text-align:center; min-height:1.9em; border:2px solid var(--g); border-radius:12px; background:rgba(0,0,0,.6);
+    font-family:"Consolas","Lucida Console","Courier New",monospace; font-size:clamp(30px,6.5vh,56px); letter-spacing:.3em; padding:.15em .3em; box-shadow:inset 0 0 22px rgba(51,255,102,.15); overflow:hidden; white-space:nowrap; }
+  #display .ph { color:var(--gdim); text-shadow:none; letter-spacing:.2em; }
+  #display .cur { display:inline-block; width:.5em; height:.9em; background:var(--g); vertical-align:-.1em; animation:blink 1s steps(1) infinite; margin-inline-start:.1em; }
+  @keyframes blink { 50%{opacity:0} }
+  #status { min-height:1.6em; text-align:center; font-weight:500; color:var(--red); text-shadow:0 0 8px var(--red); }
+  #pad { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(8px,1.6vh,14px); direction:ltr; }
+  #pad button { min-height:clamp(52px,9.2vh,92px); font-size:clamp(26px,5vh,44px); font-weight:500; }
+  #pad button.fn { font-size:clamp(16px,2.9vh,26px); }
+  #pad .ok { background:rgba(51,255,102,.16); }
+  #pad .del { border-color:var(--amber); color:var(--amber); text-shadow:0 0 8px rgba(255,184,48,.5); }
+  #pad .del:active { background:var(--amber); }
+
+  #solvedcol { width:100%; max-width:480px; }
+  #solvedcol h2 { font-size:1em; margin:.2em 0 .4em; letter-spacing:.06em; border-bottom:1px dashed var(--gdim); padding-bottom:.3em; }
+  #solved { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+  #solved button { width:100%; text-align:start; padding:.5em .9em; font-size:.95em; }
+  #solved .empty { color:var(--gdim); text-shadow:none; font-size:.9em; }
+
+  @media (orientation:landscape) and (min-width:700px) {
+    #layout { flex-direction:row; align-items:flex-start; justify-content:center; gap:3vw; }
+    #padcol { flex:1.2; }
+    #solvedcol { flex:1; }
+  }
+  @media (orientation:landscape) and (max-height:520px) {
+    #pad button { min-height:clamp(40px,12vh,70px); }
+    #display { font-size:clamp(24px,8vh,40px); }
+  }
+  @media (min-width:700px) and (orientation:portrait) { #padcol,#solvedcol { max-width:560px; } }
+
+  .shake { animation:shake .5s; }
+  @keyframes shake { 0%,100%{transform:none} 15%{transform:translateX(-14px)} 35%{transform:translateX(14px)} 55%{transform:translateX(-9px)} 75%{transform:translateX(9px)} }
+  #app.flashred #display { border-color:var(--red); box-shadow:inset 0 0 26px rgba(255,74,61,.4); }
+
+  /* overlays */
+  .ov { position:fixed; inset:0; z-index:150; display:none; overflow-y:auto; overflow-x:hidden; background:radial-gradient(ellipse at center,#04170a 0%,#020a04 80%); padding:max(16px,env(safe-area-inset-top)) 16px 24px; }
+  .ov.on { display:block; }
+  #win { text-align:center; }
+  #win.on { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3vh; }
+  #win .big { font-size:clamp(46px,12vmin,110px); line-height:1; animation:pop .8s; }
+  #win .msg { max-width:760px; font-size:clamp(22px,4.2vmin,38px); font-weight:500; line-height:1.5; white-space:pre-wrap; animation:pop .9s; color:#c8ffd6; text-shadow:0 0 14px rgba(51,255,102,.6); }
+  #lockcode { direction:ltr; font-family:"Consolas","Lucida Console","Courier New",monospace; font-weight:700; font-size:clamp(64px,24vmin,220px); line-height:1; letter-spacing:.18em; padding:.12em 0 .12em .18em; color:var(--amber); text-shadow:0 0 18px rgba(255,184,48,.7),0 0 40px rgba(255,184,48,.35); border:3px solid var(--amber); border-radius:18px; max-width:100%; animation:pop 1s; }
+  #win button { font-size:clamp(20px,3.4vmin,30px); padding:.6em 2.2em; }
+  @keyframes pop { from{opacity:0; transform:scale(.7)} to{opacity:1; transform:none} }
+  .conf { position:fixed; top:-6vh; width:10px; height:16px; border-radius:2px; animation:fall linear forwards; z-index:151; pointer-events:none; }
+  @keyframes fall { to { transform:translateY(112vh) rotate(720deg); } }
+
+  /* producer */
+  .box { max-width:760px; margin:0 auto; }
+  .box h2 { margin:.2em 0 .5em; font-size:1.3em; }
+  .note { border:2px dashed var(--amber); color:var(--amber); text-shadow:none; border-radius:12px; padding:.7em 1em; margin:.8em 0; font-weight:500; }
+  .card { border:2px solid var(--gdim); border-radius:12px; padding:.8em 1em; margin:.9em 0; background:rgba(0,0,0,.4); }
+  .card h3 { margin:0 0 .4em; font-size:1.1em; }
+  .card label { display:flex; align-items:center; gap:.6em; padding:.35em 0; cursor:pointer; }
+  .card input[type=radio] { width:1.3em; height:1.3em; accent-color:var(--g); }
+  .card input[type=text], #pinin { width:100%; background:rgba(0,0,0,.6); border:2px solid var(--g); border-radius:10px; padding:.55em .8em; margin:.3em 0; user-select:text; -webkit-user-select:text; outline:none; }
+  .card input[type=text]:disabled { opacity:.35; }
+  .row { display:flex; gap:.6em; flex-wrap:wrap; margin-top:.5em; }
+  .row button { padding:.5em 1.2em; font-size:.95em; }
+  .prev { margin-top:.6em; padding:.6em .8em; border-radius:10px; background:rgba(51,255,102,.1); color:#c8ffd6; white-space:pre-wrap; }
+  .prev:empty { display:none; }
+  .saved { color:#c8ffd6; font-weight:500; }
+  #pinin { direction:ltr; text-align:center; letter-spacing:.4em; font-size:1.4em; max-width:320px; display:block; margin:1em auto; }
+  #pinmsg { color:var(--red); text-shadow:none; min-height:1.5em; text-align:center; }
+  .danger { border-color:var(--red) !important; color:var(--red); text-shadow:none; }
+
+  @media (prefers-reduced-motion:reduce) { .shake,#win .big,#win .msg,#lockcode { animation:none; } .conf { display:none; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div id="logo" aria-hidden="true">132</div>
+    <h1 id="title">תיק 132 · מסוף קודים</h1>
+    <button id="fsbtn" type="button">מסך מלא</button>
+  </header>
+  <p id="hint">מצאת קוד של 4 ספרות? הקלד אותו כאן.</p>
+  <div id="layout">
+    <section id="padcol" aria-label="הקלדת קוד">
+      <div id="display" aria-live="polite"></div>
+      <div id="status" role="status"></div>
+      <div id="pad"></div>
+    </section>
+    <section id="solvedcol" aria-label="פוצחו עד עכשיו">
+      <h2>פוצחו עד עכשיו</h2>
+      <ul id="solved"></ul>
+    </section>
+  </div>
+</div>
+
+<div id="win" class="ov" role="dialog" aria-modal="true">
+  <div class="big">🎉</div>
+  <div class="msg" id="winmsg"></div>
+  <div id="lockcode" aria-label="קוד המנעול" style="display:none"></div>
+  <button type="button" id="winback">חזרה</button>
+</div>
+
+<div id="pinov" class="ov" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2>מצב מפיקה</h2>
+    <p>הקלידי קוד כניסה:</p>
+    <input id="pinin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="קוד כניסה">
+    <div id="pinmsg"></div>
+    <div class="row" style="justify-content:center">
+      <button type="button" id="pingo">כניסה</button>
+      <button type="button" id="pincancel">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<div id="prod" class="ov" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2>מצב מפיקה</h2>
+    <div class="note">ברירות המחדל כבר מוכנות בקובץ ואין חובה לשנות כלום. שינוי שתשמרי כאן נשמר רק במכשיר הזה ויגבר על ברירת המחדל.</div>
+    <p>לכל קוד בחרי: לפתוח בלי מנעול, מפתח מוחבא (לכתוב איפה), או מנעול קוד (3 ספרות). אחרי כתיבה לחצי "בדיקה" כדי לראות בדיוק מה בר יראה.</p>
+    <div id="cards"><p class="dim">טוען...</p></div>
+    <div class="row">
+      <button type="button" id="resetsolved" class="danger">איפוס רשימת הפוצחו</button>
+      <button type="button" id="prodexit">יציאה</button>
+    </div>
+    <div id="resetask" class="note" style="display:none">למחוק את רשימת הפוצחו? בר יתחיל מחדש.
+      <div class="row"><button type="button" id="resetyes" class="danger">כן, למחוק</button><button type="button" id="resetno">ביטול</button></div>
+    </div>
+  </div>
+</div>
+
+<script id="data">window.__D=/*D*/{"s":"tik132-bar-salt-v1","it":100000,"ph":"f6e6cf6ae212d650ffe9bdc52ef8c3d465db55c32efec844bc5bbb463344133f","cb":"R2bw2QMyseXIarsFQtxFUusfyfgE6yRTKRHZXSye+GtU8iY3X8WuOZ6fSUsh9Ijcb2fDLBf0p74iMXYwsZkBsDActhlhmrQSsZsKxJ+Vj8ROBOydL8Ke3kTa1T9rMt0xs1Pp","items":[{"id":"box","n":"קופסת התיק","h":"23379ae838797b9b51a8dc3fbbb3a5c7f1b27697f40e5f541583e60fb85b6e87","m":"T9YCZOoZctje/YDe5W6wRXBBg0C3tvkIq1oK8n30k4Kw1PnLmS/+LsQkeDTytgZ/iDiIqYvuJG6D/wgcf+GX6t3OysDKE67rRhV+S05Sz60pCpaHi64ogUw="},{"id":"case1","n":"הקלמר במטבח","h":"067bfed8998cbd7a27840f7baa9498df66eb84be626edf775ef8a60074d4f1e6","m":"fKiEQFny7/6BP1MRKJfvKRDLPxQ0gNrZPOiKO7Wlvmpzd/Fx5YBnjZBNxkV+UvE9/PCCGu5v6U+mN4cJDqNpAR7k1IMLWjEmpoZOYsy2/W5DeKMMHnNvkmwOOR7nExZc/mVHPqCXZScFxdY55ctwb2EXqwNy4kekTw=="},{"id":"spice","n":"קופסת התבלינים","h":"7fba42bcab0db5537681649c8fc6065102213671165cb67581ff4276cec125e5","m":"eeA0rWy31/vixGAbTM+beR3fWoENoJdwk36zJgQN1Nje5l61u56KkokQRpHtxH5TtMZbHp4f7xZUM4p20Zqbnh3IBySatI1kmH4TnPzRQLKAuNo5ZoZio+0fidwcaWQTcw=="},{"id":"case2","n":"הקלמר באמבטיה","h":"aa789354436380cae8665e85f316777512bb0d1a55d87f43dabfd62213e55713","m":"PiICy93Tc46F6nX6i+A/DC0VlhlQUedWhONarjuXMfYF9dHmc4YeAB4DiyySHR3bewStUbxqtGDF5JBRw4/tS8//AURmSq/pePQtOhRsEDrMcffmnsIbpY7Uzi7SCIWVYG+z3JLh7jAxrBpsfomEboTbC2lfq8ivbPctlcM="},{"id":"dish","n":"המנה הסודית","h":"cc09f731b30e09faea5e38d2f3e517299562a2b43a246f83913da1b9bd998855","m":"95QNa3KwCMdmxFbZV5zDZrVuYv2XXGRWJgXbe6zTH/JLgFketMPk7uZR6v7xz1dpPXqlKJmBRbEFj9TaD1cTRUaBfhC1FMK3t28UQrmD9noaX+4IwOO4gRpm5a+iO1EjmAGjLVKU28HkSlsTFuW9hqhvaFV3IBqognwMYBEk74kJDUACtXIDc9UWPNRxCBEAgXYY8Q=="}]}/*D*/;</script>
+<script>
+(() => {
+'use strict';
+const D = window.__D;
+const enc = new TextEncoder(), dec = new TextDecoder();
+const $ = id => document.getElementById(id);
+const MAXLEN = 8;
+
+/* ---------- storage (try/catch, fallback to memory) ---------- */
+const mem = {};
+const store = {
+  get(k, def) { try { const v = localStorage.getItem(k); if (v !== null) return JSON.parse(v); } catch (e) { if (k in mem) return mem[k]; } return k in mem ? mem[k] : def; },
+  set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} }
+};
+const K_SOLVED = 'c132_solved_v1', K_CUSTOM = 'c132_custom_v1';
+
+/* ---------- crypto ---------- */
+const b64 = u => { let s = ''; u.forEach(c => s += String.fromCharCode(c)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+const sha = async s => hex(await crypto.subtle.digest('SHA-256', enc.encode(s)));
+async function deriveKey(secret) {
+  const base = await crypto.subtle.importKey('raw', enc.encode(secret), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc.encode(D.s), iterations: D.it, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+}
+async function encText(key, text) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(text)));
+  const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12);
+  return b64(out);
+}
+async function decText(key, blob) {
+  const all = unb64(blob);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.slice(0, 12) }, key, all.slice(12));
+  return dec.decode(pt);
+}
+const exportKey = async k => b64(new Uint8Array(await crypto.subtle.exportKey('raw', k)));
+const importKey = raw => crypto.subtle.importKey('raw', unb64(raw), 'AES-GCM', false, ['decrypt']);
+const codeHash = c => sha(D.s + '|code|' + c);
+const pinHash = p => sha(D.s + '|pin|' + p);
+
+/* message object: { head, lock? } ; הודעה מלאה = head + (lock ? ' ' + lock : '') */
+function toMsg(item, o) {
+  if (o && o.mode === 'lock' && /^\d{3}$/.test(o.lock || '')) {
+    return { head: (o.pre || '✅ פיצחת!') + ' 🔒 קוד המנעול של ' + (o.lockName || item.n) + ':', lock: o.lock };
+  }
+  if (o && o.mode === 'key' && o.where) return { head: '✅ פיצחת! 🔑 המפתח של ' + item.n + ' נמצא: ' + o.where };
+  if (o && o.mode === 'open') return { head: o.text || ('✅ פיצחת! מותר לך לפתוח את ' + item.n + '.') };
+  return { head: '✅ פיצחת!' };
+}
+const fullText = m => m.head + (m.lock ? ' ' + m.lock : '');
+async function getDefault(item, key) { try { return JSON.parse(await decText(key, item.m)); } catch (e) { return null; } }
+async function getCustom(item, key) {
+  const c = store.get(K_CUSTOM, {})[item.id];
+  if (!c) return null;
+  try { const o = JSON.parse(await decText(key, c)); return o && o.mode ? o : null; } catch (e) { return null; }
+}
+async function getMessage(item, key) {
+  return toMsg(item, (await getCustom(item, key)) || (await getDefault(item, key)));
+}
+
+/* ---------- audio ---------- */
+let actx = null;
+function ac() {
+  try { if (!actx) { const C = window.AudioContext || window.webkitAudioContext; if (C) actx = new C(); } if (actx && actx.state === 'suspended') actx.resume(); } catch (e) {}
+  return actx;
+}
+function tone(freq, t0, dur, type, vol, slideTo) {
+  const a = ac(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, a.currentTime + t0);
+  if (slideTo) o.frequency.linearRampToValueAtTime(slideTo, a.currentTime + t0 + dur);
+  g.gain.setValueAtTime(0.0001, a.currentTime + t0);
+  g.gain.exponentialRampToValueAtTime(vol, a.currentTime + t0 + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + t0 + dur);
+  o.connect(g).connect(a.destination); o.start(a.currentTime + t0); o.stop(a.currentTime + t0 + dur + 0.05);
+}
+const sClick = () => tone(900, 0, 0.04, 'sine', 0.08);
+const sOk = () => { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.11, 0.35, 'triangle', 0.18)); };
+const sBad = () => { tone(150, 0, 0.45, 'sawtooth', 0.22); tone(110, 0.02, 0.45, 'square', 0.12); };
+
+/* ---------- fullscreen + wake lock ---------- */
+const fsEl = document.documentElement;
+const fsReq = fsEl.requestFullscreen || fsEl.webkitRequestFullscreen;
+if (!fsReq) $('fsbtn').hidden = true;
+$('fsbtn').addEventListener('click', () => {
+  try {
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else fsReq.call(fsEl);
+  } catch (e) {}
+});
+let wl = null;
+async function wake() { try { if ('wakeLock' in navigator && !wl && document.visibilityState === 'visible') { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); } } catch (e) { wl = null; } }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake(); });
+document.addEventListener('pointerdown', () => { wake(); ac(); }, { passive: true });
+wake();
+
+/* ---------- keypad ---------- */
+let cur = '';
+let busy = false;
+const disp = $('display'), status = $('status');
+function render() {
+  disp.innerHTML = '';
+  if (!cur) { const p = document.createElement('span'); p.className = 'ph'; p.textContent = '_ _ _'; disp.appendChild(p); }
+  else disp.appendChild(document.createTextNode(cur));
+  const c = document.createElement('span'); c.className = 'cur'; disp.appendChild(c);
+}
+function press(d) { if (busy) return; sClick(); status.textContent = ''; $('app').classList.remove('flashred'); if (cur.length < MAXLEN) cur += d; render(); }
+function del() { if (busy) return; sClick(); status.textContent = ''; $('app').classList.remove('flashred'); cur = cur.slice(0, -1); render(); }
+const padEl = $('pad');
+['1','2','3','4','5','6','7','8','9','מחק','0','בדוק ✓'].forEach(k => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = k;
+  if (k === 'מחק') { b.className = 'fn del'; b.addEventListener('click', del); }
+  else if (k === 'בדוק ✓') { b.className = 'fn ok'; b.addEventListener('click', submit); }
+  else b.addEventListener('click', () => press(k));
+  padEl.appendChild(b);
+});
+document.addEventListener('keydown', e => {
+  if (document.querySelector('.ov.on')) { if (e.key === 'Enter' && $('pinov').classList.contains('on')) pinGo(); return; }
+  if (/^[0-9]$/.test(e.key)) press(e.key);
+  else if (e.key === 'Backspace') del();
+  else if (e.key === 'Enter') submit();
+});
+
+async function submit() {
+  if (busy || !cur) return;
+  busy = true; ac();
+  const code = cur;
+  try {
+    const h = await codeHash(code);
+    const item = D.items.find(i => i.h === h);
+    if (!item) { wrong(); return; }
+    const key = await deriveKey('c:' + code);
+    const msg = await getMessage(item, key);
+    const raw = await exportKey(key);
+    const list = store.get(K_SOLVED, []).filter(s => s.id !== item.id);
+    list.push({ id: item.id, k: raw }); store.set(K_SOLVED, list);
+    cur = ''; render(); renderSolved();
+    sOk(); showWin(msg, true);
+  } catch (e) { wrong(); }
+  finally { busy = false; }
+}
+function wrong() {
+  sBad(); status.textContent = '❌ קוד שגוי. נסה שוב.';
+  const app = $('app'); app.classList.add('flashred'); app.classList.remove('shake'); void app.offsetWidth; app.classList.add('shake');
+  if (navigator.vibrate) try { navigator.vibrate([120, 60, 120]); } catch (e) {}
+  setTimeout(() => { cur = ''; render(); app.classList.remove('shake'); }, 550);
+}
+
+/* ---------- solved list ---------- */
+function renderSolved() {
+  const ul = $('solved'); ul.innerHTML = '';
+  const list = store.get(K_SOLVED, []).filter(s => D.items.some(i => i.id === s.id));
+  if (!list.length) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'עדיין לא פוצח כלום.'; ul.appendChild(li); return; }
+  list.forEach(s => {
+    const item = D.items.find(i => i.id === s.id);
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.textContent = '✓ ' + item.n;
+    b.addEventListener('click', async () => {
+      sClick();
+      try { showWin(await getMessage(item, await importKey(s.k)), false); } catch (e) {}
+    });
+    li.appendChild(b); ul.appendChild(li);
+  });
+}
+
+/* ---------- success screen ---------- */
+function showWin(msg, party) {
+  $('winmsg').textContent = msg.head; $('lockcode').textContent = msg.lock || ''; $('lockcode').style.display = msg.lock ? 'block' : 'none';
+  $('win').classList.add('on');
+  document.querySelectorAll('.conf').forEach(n => n.remove());
+  if (party) {
+    const cols = ['#33ff66', '#ffb830', '#ffd23f', '#ff6fb5', '#6fd1ff', '#ffffff'];
+    for (let i = 0; i < 46; i++) {
+      const c = document.createElement('div'); c.className = 'conf';
+      c.style.left = Math.random() * 100 + 'vw'; c.style.background = cols[i % cols.length];
+      c.style.animationDuration = 2.2 + Math.random() * 2.4 + 's'; c.style.animationDelay = Math.random() * 0.8 + 's';
+      document.body.appendChild(c); setTimeout(() => c.remove(), 6000);
+    }
+  }
+  $('winback').focus();
+}
+$('winback').addEventListener('click', () => { sClick(); $('win').classList.remove('on'); document.querySelectorAll('.conf').forEach(n => n.remove()); });
+
+/* ---------- producer mode ---------- */
+let taps = 0, tapTimer = null;
+function tap() {
+  taps++; clearTimeout(tapTimer); tapTimer = setTimeout(() => { taps = 0; }, 1800);
+  if (taps >= 7) { taps = 0; $('pinin').value = ''; $('pinmsg').textContent = ''; $('pinov').classList.add('on'); setTimeout(() => $('pinin').focus(), 50); }
+}
+$('logo').addEventListener('click', tap); $('title').addEventListener('click', tap);
+$('pincancel').addEventListener('click', () => $('pinov').classList.remove('on'));
+$('pingo').addEventListener('click', pinGo);
+let codes = null, pinKey = null;
+async function pinGo() {
+  const pin = $('pinin').value; if (!pin) return;
+  if (await pinHash(pin) !== D.ph) { $('pinmsg').textContent = 'קוד שגוי.'; $('pinin').value = ''; return; }
+  try {
+    pinKey = await deriveKey('p:' + pin);
+    codes = JSON.parse(await decText(pinKey, D.cb));
+  } catch (e) { $('pinmsg').textContent = 'שגיאה. נסי שוב.'; return; }
+  $('pinov').classList.remove('on'); $('prod').classList.add('on'); $('prod').scrollTop = 0;
+  buildCards();
+}
+async function buildCards() {
+  const wrap = $('cards'); wrap.innerHTML = '<p class="dim">טוען...</p>';
+  const frag = document.createDocumentFragment();
+  for (const item of D.items) {
+    const code = codes[item.id]; const key = await deriveKey('c:' + code);
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = '<h3></h3><label><input type="radio" value="open"> פתוח בלי מנעול</label><label><input type="radio" value="key"> מפתח מוחבא</label><label><input type="radio" value="lock"> מנעול קוד</label>' +
+      '<input type="text" class="wh" placeholder="איפה המפתח? למשל: מודבק מתחת לכיסא הירוק בסלון" aria-label="מיקום המפתח">' +
+      '<input type="text" class="ln" placeholder="שם המנעול, למשל: שרשרת המרפסת" aria-label="שם המנעול">' +
+      '<input type="text" class="lc" inputmode="numeric" maxlength="3" placeholder="קוד המנעול: 3 ספרות" aria-label="קוד המנעול" style="direction:ltr;text-align:center">' +
+      '<div class="row"><button type="button" class="sv">שמירה</button><button type="button" class="ts">בדיקה</button><button type="button" class="df">חזרה לברירת מחדל</button></div><div class="saved"></div><div class="prev"></div>';
+    card.querySelector('h3').textContent = item.n + '  (קוד ' + code + ')';
+    const radios = card.querySelectorAll('input[type=radio]');
+    const wh = card.querySelector('.wh'), ln = card.querySelector('.ln'), lc = card.querySelector('.lc');
+    const saved = card.querySelector('.saved'), prev = card.querySelector('.prev');
+    const sel = () => card.querySelector('input[type=radio]:checked').value;
+    const sync = () => { const m = sel(); wh.disabled = m !== 'key'; ln.disabled = lc.disabled = m !== 'lock'; };
+    const fill = o => {
+      const mode = (o && o.mode) || 'open';
+      radios.forEach(r => { r.name = 'm_' + item.id; r.checked = r.value === mode; });
+      wh.value = mode === 'key' ? (o.where || '') : ''; ln.value = mode === 'lock' ? (o.lockName || '') : item.n; lc.value = mode === 'lock' ? (o.lock || '') : '';
+      sync();
+    };
+    fill((await getCustom(item, key)) || (await getDefault(item, key)));
+    radios.forEach(r => r.addEventListener('change', () => { sync(); const f = { key: wh, lock: lc }[sel()]; if (f) f.focus(); }));
+    lc.addEventListener('input', () => { lc.value = lc.value.replace(/\D/g, '').slice(0, 3); });
+    const save = async () => {
+      const m = sel(), all = store.get(K_CUSTOM, {}); let o;
+      if (m === 'key') { const w = wh.value.trim(); if (!w) { saved.textContent = 'כתבי איפה המפתח.'; return false; } o = { mode: 'key', where: w }; }
+      else if (m === 'lock') {
+        if (!/^\d{3}$/.test(lc.value)) { saved.textContent = 'קוד המנעול חייב להיות 3 ספרות.'; return false; }
+        o = { mode: 'lock', lockName: ln.value.trim() || item.n, lock: lc.value };
+        const d = await getDefault(item, key); if (d && d.pre && d.mode === 'lock') o.pre = d.pre;
+      } else o = { mode: 'open' };
+      all[item.id] = await encText(key, JSON.stringify(o));
+      store.set(K_CUSTOM, all); saved.textContent = 'נשמר ✓'; return true;
+    };
+    card.querySelector('.sv').addEventListener('click', async () => { prev.textContent = ''; await save(); });
+    card.querySelector('.ts').addEventListener('click', async () => { if (await save()) prev.textContent = fullText(await getMessage(item, key)); else prev.textContent = ''; });
+    card.querySelector('.df').addEventListener('click', async () => {
+      const all = store.get(K_CUSTOM, {}); delete all[item.id]; store.set(K_CUSTOM, all);
+      fill(await getDefault(item, key)); prev.textContent = ''; saved.textContent = 'חזר לברירת מחדל ✓';
+    });
+    frag.appendChild(card);
+  }
+  wrap.innerHTML = ''; wrap.appendChild(frag);
+}
+$('resetsolved').addEventListener('click', () => { $('resetask').style.display = 'block'; });
+$('resetno').addEventListener('click', () => { $('resetask').style.display = 'none'; });
+$('resetyes').addEventListener('click', () => { store.del(K_SOLVED); renderSolved(); $('resetask').style.display = 'none'; });
+$('prodexit').addEventListener('click', () => { codes = null; pinKey = null; $('cards').innerHTML = ''; $('prod').classList.remove('on'); });
+
+render(); renderSolved();
+})();
+</script>
+</body>
+</html>
