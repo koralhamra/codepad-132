@@ -22,7 +22,7 @@
     background:radial-gradient(ellipse at center,#04170a 0%,#020a04 70%,#000 100%) fixed;
     touch-action:manipulation; -webkit-user-select:none; user-select:none;
   }
-  body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:200;
+  body::after { content:""; position:fixed; top:0; right:0; bottom:0; left:0; pointer-events:none; z-index:200;
     background:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.18) 3px, rgba(0,0,0,0) 4px);
     box-shadow:inset 0 0 14vmin rgba(0,0,0,.8); }
   button, input { font:inherit; color:var(--g); text-shadow:inherit; }
@@ -77,14 +77,15 @@
   #app.flashred #display { border-color:var(--red); box-shadow:inset 0 0 26px rgba(255,74,61,.4); }
 
   /* overlays */
-  .ov { position:fixed; inset:0; z-index:150; display:none; overflow-y:auto; overflow-x:hidden; background:radial-gradient(ellipse at center,#04170a 0%,#020a04 80%); padding:max(16px,env(safe-area-inset-top)) 16px 24px; }
+  .ov { position:fixed; top:0; right:0; bottom:0; left:0; z-index:150; display:none; overflow-y:auto; overflow-x:hidden; background:radial-gradient(ellipse at center,#04170a 0%,#020a04 80%); padding:16px 16px 24px; padding:max(16px,env(safe-area-inset-top)) 16px 24px; }
   .ov.on { display:block; }
   #win { text-align:center; }
-  #win.on { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3vh; }
-  #win .big { font-size:clamp(46px,12vmin,110px); line-height:1; animation:pop .8s; }
-  #win .msg { max-width:760px; font-size:clamp(22px,4.2vmin,38px); font-weight:500; line-height:1.5; white-space:pre-wrap; animation:pop .9s; color:#c8ffd6; text-shadow:0 0 14px rgba(51,255,102,.6); }
-  #lockcode { direction:ltr; font-family:"Consolas","Lucida Console","Courier New",monospace; font-weight:700; font-size:clamp(64px,24vmin,220px); line-height:1; letter-spacing:.18em; padding:.12em 0 .12em .18em; color:var(--amber); text-shadow:0 0 18px rgba(255,184,48,.7),0 0 40px rgba(255,184,48,.35); border:3px solid var(--amber); border-radius:18px; max-width:100%; animation:pop 1s; }
-  #win button { font-size:clamp(20px,3.4vmin,30px); padding:.6em 2.2em; }
+  #win.on { display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; box-sizing:border-box; }
+  #win.on > * { margin:1.5vh 0; }
+  #win .big { font-size:70px; font-size:clamp(46px,12vmin,110px); line-height:1; animation:pop .8s; }
+  #win .msg { max-width:760px; font-size:28px; font-size:clamp(22px,4.2vmin,38px); font-weight:500; line-height:1.5; white-space:pre-wrap; animation:pop .9s; color:#c8ffd6; text-shadow:0 0 14px rgba(51,255,102,.6); }
+  #lockcode { direction:ltr; font-family:"Consolas","Lucida Console","Courier New",monospace; font-weight:700; font-size:120px; font-size:clamp(64px,24vmin,220px); line-height:1; letter-spacing:.18em; padding:.12em 0 .12em .18em; color:var(--amber); text-shadow:0 0 18px rgba(255,184,48,.7),0 0 40px rgba(255,184,48,.35); border:3px solid var(--amber); border-radius:18px; max-width:100%; animation:pop 1s; }
+  #win button { font-size:24px; font-size:clamp(20px,3.4vmin,30px); padding:.6em 2.2em; }
   @keyframes pop { from{opacity:0; transform:scale(.7)} to{opacity:1; transform:none} }
   .conf { position:fixed; top:-6vh; width:10px; height:16px; border-radius:2px; animation:fall linear forwards; z-index:151; pointer-events:none; }
   @keyframes fall { to { transform:translateY(112vh) rotate(720deg); } }
@@ -128,7 +129,7 @@
     <section id="solvedcol" aria-label="פוצחו עד עכשיו">
       <h2>פוצחו עד עכשיו</h2>
       <ul id="solved"></ul>
-      <div id="ver" style="opacity:.35;font-size:12px;margin-top:8px">גרסה 3</div>
+      <div id="ver" style="opacity:.35;font-size:12px;margin-top:8px">גרסה 4</div>
     </section>
   </div>
 </div>
