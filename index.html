@@ -364,8 +364,7 @@ function renderSolved() {
 
 /* ---------- success screen ---------- */
 function showWin(msg, party) {
-  $('winmsg').textContent = msg.head + (bare(msg) ? '
-(' + ($('ver').textContent + ' ' + diag.join(' ')).trim() + ')' : ''); $('lockcode').textContent = msg.lock || ''; $('lockcode').style.display = msg.lock ? 'block' : 'none';
+  $('winmsg').textContent = msg.head + (bare(msg) ? ' (' + ($('ver').textContent + ' ' + diag.join(' ')).trim() + ')' : ''); $('lockcode').textContent = msg.lock || ''; $('lockcode').style.display = msg.lock ? 'block' : 'none';
   $('win').classList.add('on');
   document.querySelectorAll('.conf').forEach(n => n.remove());
   if (party) {
